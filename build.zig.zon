@@ -1,0 +1,12 @@
+.{
+    .name = .build,
+    .version = "0.0.1",
+    .minimum_zig_version = "0.15.2",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "fetch-archive",
+        "git-repo",
+    },
+    .fingerprint = 0xbda0f2db342841b3,
+}

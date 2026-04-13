@@ -1,0 +1,15 @@
+.{
+    .name = .example_fetch_archive_ogg,
+    .version = "0.0.0",
+    .minimum_zig_version = "0.15.2",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+    },
+    .dependencies = .{
+        .embed_zig_build = .{
+            .path = "../..",
+        },
+    },
+    .fingerprint = 0x493d077d520baf77,
+}
