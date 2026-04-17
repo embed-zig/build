@@ -1,12 +1,19 @@
 .{
     .name = .build,
     .version = "0.1.0",
+    .dependencies = .{
+        .clap = .{
+            .url = "https://codeload.github.com/Hejsil/zig-clap/tar.gz/refs/tags/0.11.0",
+            .hash = "clap-0.11.0-oBajB-HnAQDPCKYzwF7rO3qDFwRcD39Q0DALlTSz5H7e",
+        },
+    },
     .minimum_zig_version = "0.15.2",
     .paths = .{
         "build.zig",
         "build.zig.zon",
         "fetch-archive",
         "git-repo",
+        "mbedz",
     },
     .fingerprint = 0xbda0f2db342841b3,
 }

@@ -2,7 +2,31 @@ const std = @import("std");
 const fetch_archive = @import("fetch-archive/Archive.zig");
 const git_repo = @import("git-repo/GitRepo.zig");
 
-pub fn build(_: *std.Build) void {}
+pub fn build(b: *std.Build) void {
+    const target = b.standardTargetOptions(.{});
+    const optimize = b.standardOptimizeOption(.{});
+    const clap_dep = b.dependency("clap", .{});
+    const mbedz_module = b.createModule(.{
+        .root_source_file = b.path("mbedz/main.zig"),
+        .target = target,
+        .optimize = optimize,
+    });
+    mbedz_module.addImport("clap", clap_dep.module("clap"));
+
+    const mbedz = b.addExecutable(.{
+        .name = "mbedz",
+        .root_module = mbedz_module,
+    });
+    b.installArtifact(mbedz);
+
+    const run_cmd = b.addRunArtifact(mbedz);
+    if (b.args) |args| {
+        run_cmd.addArgs(args);
+    }
+
+    const run_step = b.step("run", "Run mbedz");
+    run_step.dependOn(&run_cmd.step);
+}
 
 pub const Archive = fetch_archive.Archive;
 pub const GitCheckout = git_repo.Repo;
